@@ -77,7 +77,7 @@ const HERO_SERVICE_SLIDES = [
     accent: "Dealers",
     badge: "Genuine Spare Parts",
     description: "Find quality spare parts, accessories and workshop essentials from trusted suppliers.",
-    image: "/spares-parts-banner.png",
+    image: "/spares-parts-banner.jpg",
   },
   {
     label: "Autogarage Repair",
@@ -85,7 +85,7 @@ const HERO_SERVICE_SLIDES = [
     accent: "Repair",
     badge: "Trusted Garage Services",
     description: "Book reliable garage repairs, servicing and maintenance from vetted automotive experts.",
-    image: "/garage-banner.png",
+    image: "/garage-banner.jpg",
   },
   {
     label: "Automotive Support",
