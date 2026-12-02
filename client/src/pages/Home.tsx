@@ -69,7 +69,7 @@ const HERO_SERVICE_SLIDES = [
     accent: "Dealers",
     badge: "Verified Car Dealers",
     description: "Explore trusted car dealers with quality new and used vehicles across Kenya.",
-    image: "/hero-bg.jpeg",
+    image: { desktop: "/hero-bg.jpg", mobile: "/hero-bg-mobile.jpg" },
   },
   {
     label: "Autospares Dealers",
@@ -77,7 +77,10 @@ const HERO_SERVICE_SLIDES = [
     accent: "Dealers",
     badge: "Genuine Spare Parts",
     description: "Find quality spare parts, accessories and workshop essentials from trusted suppliers.",
-    image: "/spares-parts-banner.jpg",
+    image: {
+      desktop: "/spares-parts-banner.jpg",
+      mobile: "/spares-parts-banner-mobile.jpg",
+    },
   },
   {
     label: "Autogarage Repair",
@@ -85,7 +88,7 @@ const HERO_SERVICE_SLIDES = [
     accent: "Repair",
     badge: "Trusted Garage Services",
     description: "Book reliable garage repairs, servicing and maintenance from vetted automotive experts.",
-    image: "/garage-banner.jpg",
+    image: { desktop: "/garage-banner.jpg", mobile: "/garage-banner-mobile.jpg" },
   },
   {
     label: "Automotive Support",
@@ -93,7 +96,7 @@ const HERO_SERVICE_SLIDES = [
     accent: "Support",
     badge: "Support & Protection",
     description: "Discover car wash, insurance, financing and other essential automotive support services.",
-    image: "/hero-bg.jpeg",
+    image: { desktop: "/hero-bg.jpg", mobile: "/hero-bg-mobile.jpg" },
   },
 ] as const;
 
@@ -196,6 +199,19 @@ export default function Home() {
       if (enterFrame !== undefined) window.cancelAnimationFrame(enterFrame);
     };
   }, []);
+
+  useEffect(() => {
+    const nextSlide = HERO_SERVICE_SLIDES[(heroSlideIndex + 1) % HERO_SERVICE_SLIDES.length];
+    const preloadTimeout = window.setTimeout(() => {
+      const image = new window.Image();
+      image.fetchPriority = "low";
+      image.src = window.matchMedia("(max-width: 639px)").matches
+        ? nextSlide.image.mobile
+        : nextSlide.image.desktop;
+    }, 1200);
+
+    return () => window.clearTimeout(preloadTimeout);
+  }, [heroSlideIndex]);
 
   const SPOTLIGHT_LIMIT = 6;
 
@@ -321,14 +337,16 @@ export default function Home() {
 
       {/* ── 1. HERO ── */}
       <section className="relative min-h-[85vh] overflow-hidden bg-gray-950 text-white">
-        <div
-          className={`hero-banner-slide relative flex min-h-[85vh] items-center justify-start text-left hero-banner-slide--${heroSlidePhase}`}
-          style={{
-            backgroundImage: `url("${activeHeroSlide.image}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "center right",
-          }}
-        >
+        <div className={`hero-banner-slide relative flex min-h-[85vh] items-center justify-start text-left hero-banner-slide--${heroSlidePhase}`}>
+          <picture className="absolute inset-0">
+            <source media="(max-width: 639px)" srcSet={activeHeroSlide.image.mobile} />
+            <img
+              src={activeHeroSlide.image.desktop}
+              alt=""
+              fetchPriority={heroSlideIndex === 0 ? "high" : "auto"}
+              className="h-full w-full object-cover object-center sm:object-right"
+            />
+          </picture>
           {/* Dark gradient overlay — heavy on the left (text side), lighter on the right (car side) */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30" />
           {/* Subtle red tint on the left edge for brand color */}
@@ -351,8 +369,8 @@ export default function Home() {
               <p className="text-lg md:text-xl text-gray-200 mb-6 max-w-xl drop-shadow leading-relaxed">
                 {activeHeroSlide.description}
               </p>
-              <form onSubmit={handleSearch} className="flex items-center gap-3 max-w-xl mb-6">
-                <div className="flex-1 relative">
+              <form onSubmit={handleSearch} className="mb-6 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="relative w-full sm:flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <Input
                     value={search}
@@ -362,7 +380,7 @@ export default function Home() {
                     data-testid="input-search-hero"
                   />
                 </div>
-                <Button type="submit" size="lg" className="bg-orange-500 hover:bg-orange-600 text-white h-12 px-6 flex-shrink-0" data-testid="button-search-hero">
+                <Button type="submit" size="lg" className="h-12 w-full flex-shrink-0 bg-orange-500 px-6 text-white hover:bg-orange-600 sm:w-auto" data-testid="button-search-hero">
                   Search
                 </Button>
               </form>
